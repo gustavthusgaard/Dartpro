@@ -1,1127 +1,412 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-<meta charset="UTF-8">
-<title>Dart PRO – Arena MultiMode</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>SkoBiksen – Mobil skobutik til virksomheder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-:root{
-  --bg-main:#05060a;
-  --bg-panel:#10121a;
-  --bg-panel-soft:#151826;
-  --accent:#00ff88;
-  --accent-soft:#00ff8844;
-  --accent-strong:#00d46b;
-  --text-main:#f5f5f5;
-  --text-soft:#b9bfd6;
-  --danger:#ff4b4b;
-  --border-soft:#262a3a;
-  --shadow-strong:0 0 25px rgba(0,0,0,0.8);
-  --radius:12px;
-}
+  <style>
 
-*{box-sizing:border-box;}
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
 
-body{
-  margin:0;
-  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  background:
-    radial-gradient(circle at top, #1b2340 0, transparent 55%),
-    radial-gradient(circle at bottom, #05080f 0, #020308 60%);
-  color:var(--text-main);
-  text-align:center;
-  min-height:100vh;
-}
+    body{
+      font-family:Arial,sans-serif;
+      background:#f5f5f5;
+      color:#222;
+      line-height:1.6;
+    }
 
-/* Top bar */
-.topBar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:10px 18px;
-  background:linear-gradient(90deg,#05060a,#10121a,#05060a);
-  border-bottom:1px solid #202437;
-  box-shadow:0 4px 18px rgba(0,0,0,0.6);
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-.logo{
-  font-weight:700;
-  letter-spacing:1px;
-  font-size:18px;
-}
-.logo span{
-  color:var(--accent);
-}
-.topRight{
-  font-size:12px;
-  color:var(--text-soft);
-}
-.backBtn{
-  padding:6px 14px;
-  font-size:13px;
-  background:linear-gradient(135deg,#1b2135,#252c45);
-  border:1px solid #323854;
-  border-radius:999px;
-  color:white;
-  cursor:pointer;
-  transition:0.15s;
-  margin-left:12px;
-}
-.backBtn:hover{
-  background:linear-gradient(135deg,#252f4a,#303a5c);
-  transform:translateY(-1px);
-  box-shadow:0 6px 16px rgba(0,0,0,0.5);
-}
+    header{
+      background:#1f4f7b;
+      color:white;
+      padding:20px 0;
+    }
 
-/* Headings */
-h1{
-  font-size:34px;
-  margin:18px 0 8px;
-  letter-spacing:1px;
-}
-h2{margin:10px 0;}
-h3{margin:10px 0 6px;font-size:16px;}
+    .container{
+      width:90%;
+      max-width:1100px;
+      margin:auto;
+    }
 
-/* Controls */
-input,select{
-  padding:6px 8px;
-  margin:4px;
-  border-radius:6px;
-  border:1px solid #2b3044;
-  background:#050711;
-  color:var(--text-main);
-  font-size:14px;
-}
-input:focus,select:focus{
-  outline:none;
-  border-color:var(--accent);
-  box-shadow:0 0 0 1px var(--accent-soft);
-}
-button{
-  padding:9px 18px;
-  margin:8px;
-  font-size:14px;
-  background:linear-gradient(135deg,#1b2135,#252c45);
-  color:white;
-  border:1px solid #323854;
-  border-radius:999px;
-  cursor:pointer;
-  transition:0.15s;
-}
-button:hover{
-  background:linear-gradient(135deg,#252f4a,#303a5c);
-  transform:translateY(-1px);
-  box-shadow:0 6px 16px rgba(0,0,0,0.5);
-}
-button.primary{
-  background:linear-gradient(135deg,var(--accent-strong),#00b86a);
-  border-color:#00b86a;
-  color:#02110a;
-  font-weight:600;
-}
-button.primary:hover{
-  background:linear-gradient(135deg,#00ff88,#00d46b);
-}
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+    }
 
-/* Layout wrappers */
-.mainWrap{
-  max-width:1300px;
-  margin:0 auto;
-  padding:15px 12px 40px;
-}
+    .logo{
+      font-size:1.7rem;
+      font-weight:bold;
+    }
 
-.panel{
-  background:radial-gradient(circle at top left,#1b2135 0, #10121a 45%, #070812 100%);
-  border-radius:var(--radius);
-  padding:18px 16px 20px;
-  box-shadow:var(--shadow-strong);
-  border:1px solid #262a3a;
-}
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:20px;
+    }
 
-/* Setup */
-#setup{
-  margin-top:18px;
-}
-.setupGrid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:18px;
-  margin-top:10px;
-}
-.setupBlockTitle{
-  font-size:13px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  color:var(--text-soft);
-  margin-bottom:6px;
-}
+    nav a{
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+    }
 
-/* Info text */
-.infoBox{
-  margin-top:10px;
-  font-size:12px;
-  color:var(--text-soft);
-  text-align:left;
-}
-kbd{
-  background:#1d2234;
-  border-radius:4px;
-  padding:2px 6px;
-  border:1px solid #343a55;
-  font-size:11px;
-}
+    nav a:hover{
+      text-decoration:underline;
+    }
 
-/* Game screen */
-#gameScreen{
-  margin-top:18px;
-}
-.modeBadge{
-  font-size:12px;
-  color:var(--accent);
-  margin-bottom:6px;
-}
-.board{
-  display:flex;
-  justify-content:center;
-  gap:18px;
-  flex-wrap:wrap;
-  margin-top:10px;
-}
-.player{
-  background:radial-gradient(circle at top,#252f4a 0,#151827 55%,#090a14 100%);
-  padding:14px 14px 16px;
-  border-radius:var(--radius);
-  width:230px;
-  position:relative;
-  overflow:hidden;
-  border:1px solid #2b3044;
-  box-shadow:0 10px 25px rgba(0,0,0,0.7);
-}
-.player::before{
-  content:"";
-  position:absolute;
-  inset:-40%;
-  background:radial-gradient(circle at top,var(--accent-soft) 0,transparent 55%);
-  opacity:0;
-  transition:0.2s;
-}
-.player.active::before{
-  opacity:0.7;
-}
-.player.active{
-  border:1px solid var(--accent);
-  transform:translateY(-2px);
-}
-.playerName{
-  font-size:17px;
-  font-weight:600;
-  letter-spacing:0.5px;
-}
-.score{
-  font-size:52px;
-  margin-top:4px;
-}
-.meta{
-  font-size:12px;
-  color:var(--text-soft);
-  margin-top:6px;
-  line-height:1.4;
-}
-.badgeRow{
-  margin-top:6px;
-}
-.badge{
-  display:inline-block;
-  font-size:10px;
-  padding:2px 7px;
-  border-radius:999px;
-  border:1px solid #343a55;
-  margin:1px 3px 0 0;
-  color:var(--text-soft);
-}
-.badge.accent{
-  border-color:var(--accent);
-  color:var(--accent);
-}
+    .hero{
+      background:#e8f0f7;
+      text-align:center;
+      padding:80px 20px;
+    }
 
-/* Turn banner */
-#turn{
-  margin-top:14px;
-  font-size:16px;
-  letter-spacing:0.5px;
-}
-.turnHighlight{
-  color:var(--accent);
-}
+    .hero h1{
+      font-size:2.7rem;
+      color:#1f4f7b;
+      margin-bottom:20px;
+    }
 
-/* Sections under board */
-.sectionWrap{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:18px;
-  margin:22px 0 0;
-}
-.box{
-  background:var(--bg-panel);
-  border-radius:var(--radius);
-  padding:14px 12px 16px;
-  border:1px solid var(--border-soft);
-  box-shadow:0 8px 20px rgba(0,0,0,0.6);
-  text-align:left;
-  font-size:13px;
-}
-.box h3{
-  margin-top:0;
-  font-size:15px;
-  letter-spacing:0.5px;
-}
+    .hero p{
+      font-size:1.1rem;
+      max-width:700px;
+      margin:auto;
+      margin-bottom:30px;
+    }
 
-/* Tables */
-table{
-  border-collapse:collapse;
-  width:100%;
-  font-size:12px;
-}
-th,td{
-  border:1px solid #262a3a;
-  padding:4px 6px;
-  text-align:center;
-}
-th{
-  background:#181b2a;
-  color:#d5d8ea;
-  font-weight:500;
-}
-tr:nth-child(even) td{
-  background:#101321;
-}
+    .btn{
+      display:inline-block;
+      padding:14px 25px;
+      border-radius:5px;
+      text-decoration:none;
+      font-weight:bold;
+      margin:5px;
+      transition:0.3s;
+    }
 
-/* Settings */
-#settings{
-  margin-top:18px;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:10px;
-  margin-top:14px;
-}
-.mapItem{
-  background:var(--bg-panel-soft);
-  padding:10px;
-  border-radius:var(--radius);
-  text-align:left;
-  border:1px solid #262a3a;
-  font-size:12px;
-}
-.mapItem strong{
-  font-size:13px;
-}
-.mapItem input[type="number"]{width:60px;}
+    .btn-primary{
+      background:#1f4f7b;
+      color:white;
+      border:2px solid #1f4f7b;
+    }
 
-/* Small labels */
-.label{
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  color:var(--text-soft);
-}
+    .btn-primary:hover{
+      background:#163a5c;
+    }
 
-/* Responsive tweaks */
-@media (max-width:700px){
-  h1{font-size:26px;}
-  .player{width:100%;}
-  .topBar{flex-direction:column;align-items:flex-start;gap:4px;}
-}
-</style>
+    .btn-outline{
+      border:2px solid #1f4f7b;
+      color:#1f4f7b;
+    }
+
+    .btn-outline:hover{
+      background:#1f4f7b;
+      color:white;
+    }
+
+    section{
+      padding:60px 0;
+      background:white;
+      margin-bottom:10px;
+    }
+
+    section:nth-of-type(even){
+      background:#f0f4f8;
+    }
+
+    h2{
+      font-size:2rem;
+      color:#1f4f7b;
+      margin-bottom:20px;
+    }
+
+    h3{
+      margin-top:25px;
+      margin-bottom:10px;
+      color:#1f4f7b;
+    }
+
+    ul{
+      margin-left:20px;
+      margin-top:10px;
+    }
+
+    li{
+      margin-bottom:8px;
+    }
+
+    form{
+      margin-top:20px;
+    }
+
+    form label{
+      display:block;
+      margin-bottom:5px;
+      font-weight:bold;
+    }
+
+    form input,
+    form textarea{
+      width:100%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      margin-bottom:18px;
+      font-size:1rem;
+    }
+
+    form textarea{
+      resize:vertical;
+    }
+
+    form button{
+      background:#1f4f7b;
+      color:white;
+      border:none;
+      padding:14px 24px;
+      border-radius:5px;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    form button:hover{
+      background:#163a5c;
+    }
+
+    footer{
+      background:#1f4f7b;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    .contact p{
+      margin-bottom:10px;
+    }
+
+    .contact a{
+      color:#1f4f7b;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero h1{
+        font-size:2rem;
+      }
+
+    }
+
+  </style>
 </head>
+
 <body>
 
-<div class="topBar">
-  <div style="display:flex;align-items:center;gap:8px;">
-    <div class="logo">DART <span>PRO</span> ARENA</div>
-    <button class="backBtn" onclick="goHome()">⟵ Forside</button>
-  </div>
-  <div class="topRight">
-    X01 • Half‑It • Around the Clock • Cricket
-  </div>
-</div>
+  <!-- HEADER -->
 
-<div class="mainWrap">
+  <header>
 
-  <!-- SETUP -->
-  <div id="setup" class="panel">
-    <h1>Match Setup</h1>
+    <div class="container">
 
-    <div class="setupGrid">
-      <div>
-        <div class="setupBlockTitle">Game Mode</div>
-        <div>
-          <span class="label">Mode</span><br>
-          <select id="mode" onchange="onModeChange()">
-            <option value="x01">X01 (501/301)</option>
-            <option value="half">Half‑It</option>
-            <option value="around">Around the Clock</option>
-            <option value="cricket">Cricket</option>
-          </select>
-        </div>
-        <div id="x01Options">
-          <div>
-            <span class="label">Game</span><br>
-            <select id="game">
-              <option>501</option>
-              <option>301</option>
-            </select>
-          </div>
-          <div>
-            <span class="label">Legs pr. set</span><br>
-            <input id="legsPerSet" type="number" value="3" min="1">
-          </div>
-          <div>
-            <span class="label">Sets for match</span><br>
-            <input id="setsToWin" type="number" value="3" min="1">
-          </div>
-        </div>
-        <div id="nonX01Info" style="display:none;margin-top:6px;">
-          <div class="infoBox">
-            <strong>Half‑It:</strong> standard runder (20,19,18,17,16,15,Bull,Double,Triple).<br>
-            <strong>Around the Clock:</strong> 1 → 20 → Bull, alle træffere på tallet gælder (single/double/triple).<br>
-            <strong>Cricket:</strong> standard 15–20 + Bull.
-          </div>
-        </div>
-      </div>
+      <nav>
 
-      <div>
-        <div class="setupBlockTitle">Spillere</div>
-        <input id="p1" placeholder="Player 1"><br>
-        <input id="p2" placeholder="Player 2"><br>
-        <input id="p3" placeholder="Player 3"><br>
-        <input id="p4" placeholder="Player 4"><br>
-        <input id="p5" placeholder="Player 5"><br>
-      </div>
+        <div class="logo">SkoBiksen</div>
 
-      <div>
-        <div class="setupBlockTitle">Kontrol</div>
-        <button class="primary" onclick="startGame()">Start Game</button><br>
-        <button onclick="openSettings()">Keyboard Settings</button>
+        <ul>
+          <li><a href="#forside">Forside</a></li>
+          <li><a href="#virksomhed">Virksomhedsbesøg</a></li>
+          <li><a href="#booking">Booking</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
 
-        <div class="infoBox">
-          <strong>Taster i spillet:</strong><br>
-          – Hold <kbd>D</kbd> + felt‑tast = double<br>
-          – Hold <kbd>T</kbd> + felt‑tast = triple<br>
-          – Felt‑tasterne programmeres til 1–20 og bull i “Keyboard Settings”<br>
-          – Bull‑tast + <kbd>D</kbd> = double bull (50)<br>
-          – <kbd>N</kbd> = næste spiller
-        </div>
-      </div>
+      </nav>
+
     </div>
-  </div>
 
-  <!-- GAME -->
-  <div id="gameScreen" class="panel" style="display:none">
-    <h1>Live Match</h1>
-    <div id="modeBadge" class="modeBadge"></div>
+  </header>
 
-    <div id="board" class="board"></div>
-    <h2 id="turn"></h2>
+  <!-- HERO -->
 
-    <div class="infoBox" id="modeInfo"></div>
+  <section class="hero" id="forside">
 
-    <div class="sectionWrap">
-      <div class="box">
-        <h3>Sets & Legs / Game Status</h3>
-        <div id="setsLegsBox"></div>
-      </div>
+    <div class="container">
 
-      <div class="box">
-        <h3>Leg‑ / Runder‑tavle</h3>
-        <div id="legBoard"></div>
-      </div>
+      <h1>SkoBiksen – Mobil skobutik til virksomheder</h1>
 
-      <div class="box">
-        <h3>Statistik</h3>
-        <div id="statsBox"></div>
-      </div>
+      <p>
+        Vi kommer direkte ud til jeres virksomhed med kvalitetssko til medarbejderne.
+        Medarbejderne prøver skoene på stedet – virksomheden betaler samlet.
+      </p>
+
+      <a href="#booking" class="btn btn-primary">
+        Book virksomhedsbesøg
+      </a>
+
+      <a href="#virksomhed" class="btn btn-outline">
+        Læs mere
+      </a>
+
     </div>
-  </div>
 
-  <!-- SETTINGS -->
-  <div id="settings" class="panel" style="display:none">
-    <h1>Keyboard Mapping</h1>
-    <div class="infoBox">
-      Hver tast kan være et felt 1–20 eller bull. Double/triple styres altid af <kbd>D</kbd> og <kbd>T</kbd> i spillet.<br>
-      <kbd>D</kbd>, <kbd>T</kbd> og <kbd>N</kbd> er reserveret (double, triple, næste spiller).
+  </section>
+
+  <!-- VIRKSOMHED -->
+
+  <section id="virksomhed">
+
+    <div class="container">
+
+      <h2>Virksomhedsbesøg</h2>
+
+      <p>
+        SkoBiksen tilbyder professionel skoservice direkte på arbejdspladsen.
+        Vi medbringer et udvalg af arbejdssko, komfortsko og kvalitetssko,
+        så medarbejderne kan prøve dem i rolige omgivelser.
+      </p>
+
+      <h3>Sådan fungerer det</h3>
+
+      <ul>
+        <li>I booker et virksomhedsbesøg</li>
+        <li>Vi kommer ud med sko direkte til jer</li>
+        <li>Medarbejderne prøver skoene på stedet</li>
+        <li>Virksomheden betaler samlet</li>
+        <li>I modtager én samlet faktura</li>
+      </ul>
+
+      <h3>Fordele for virksomheden</h3>
+
+      <ul>
+        <li>Bedre komfort for medarbejderne</li>
+        <li>Ingen spildtid på indkøb</li>
+        <li>Professionel rådgivning</li>
+        <li>Nem administration</li>
+        <li>Samlet faktura</li>
+      </ul>
+
     </div>
-    <div id="map" class="grid"></div>
-    <div style="margin-top:10px;">
-      <button class="primary" onclick="saveMapping()">Save</button>
-      <button class="backBtn" onclick="goHome()">⟵ Forside</button>
+
+  </section>
+
+  <!-- BOOKING -->
+
+  <section id="booking">
+
+    <div class="container">
+
+      <h2>Book et virksomhedsbesøg</h2>
+
+      <p>
+        Udfyld formularen nedenfor – vi vender tilbage inden for 24 timer.
+      </p>
+
+      <!-- FORMULAR -->
+
+      <form action="https://formsubmit.co/gustavrydevej5@gmail.com" method="POST">
+
+        <!-- FORM SETTINGS -->
+
+        <input type="hidden" name="_subject" value="Ny booking fra SkoBiksen">
+
+        <input type="hidden"
+               name="_autoresponse"
+               value="Tak for jeres booking hos SkoBiksen! Vi vender tilbage inden for 24 timer.">
+
+        <input type="hidden" name="_template" value="table">
+
+        <input type="hidden" name="_captcha" value="false">
+
+        <!-- VIGTIGT -->
+        <!-- Skift URL når du får domæne -->
+
+        <input type="hidden"
+               name="_next"
+               value="https://skobiksen.dk/tak.html">
+
+        <!-- FELTER -->
+
+        <label>Virksomhedsnavn</label>
+        <input type="text" name="Virksomhed" required>
+
+        <label>Kontaktperson</label>
+        <input type="text" name="Kontaktperson" required>
+
+        <label>Email</label>
+        <input type="email" name="Email" required>
+
+        <label>Telefon</label>
+        <input type="text" name="Telefon" required>
+
+        <label>Ønsket dato</label>
+        <input type="date" name="Dato" required>
+
+        <label>Besked</label>
+        <textarea name="Besked" rows="5"></textarea>
+
+        <button type="submit">
+          Send booking
+        </button>
+
+      </form>
+
     </div>
-  </div>
 
-</div>
+  </section>
 
-<script>
-let currentMode="x01";
+  <!-- KONTAKT -->
 
-let players=[], scores=[], currentPlayer=0, darts=0;
-let startScore=501, legsPerSet=3, setsToWin=3;
+  <section id="kontakt">
 
-let legs=[], setsArr=[];
-let visitScore=[];
-let stats=[];
-let legHistory=[];
-let setHistory=[];
+    <div class="container contact">
 
-// Half‑It
-const halfTargets = [20,19,18,17,16,15,"bull","double","triple"];
-let halfRoundIndex=0;
-let halfRoundHits=[]; // pr. spiller: om de har ramt i denne runde
+      <h2>Kontakt</h2>
 
-// Around the Clock
-let aroundTargetIndex=[]; // pr. spiller: hvilket tal de er på (1..20, 21=bull)
+      <p><strong>SkoBiksen – Mobil skohandel</strong></p>
 
-// Cricket
-const cricketTargets = [15,16,17,18,19,20,"bull"];
-let cricketMarks=[]; // [player][targetIndex] 0..3
-let cricketScore=[];
+      <p>📍 Holstebro, Midtjylland</p>
 
-let doubleMode=false;
-let tripleMode=false;
+      <p>
+        📞 Telefon:
+        <a href="tel:97000000">97 00 00 00</a>
+      </p>
 
-const ALL_KEYS = "abcdefghijklmnopqrstuvwxyz0123456789".split("");
-const RESERVED = ["d","t","n"]; // d/t modifiers, n next
+      <p>
+        📧 Email:
+        <a href="mailto:kontakt@skobiksen.dk">
+          kontakt@skobiksen.dk
+        </a>
+      </p>
 
-// mapping: key -> { role:"number"|"bull"|"off", value?:1-20 }
-let mapping = JSON.parse(localStorage.getItem("dartMapping_multimode")) || {};
+      <p>Åbningstider: Man–Fre 09.00–17.00</p>
 
-if(Object.keys(mapping).length===0){
-  let defaults = {};
-  let num = 1;
-  const numKeys = ["1","2","3","4","5","6","7","8","9","0",
-                   "q","w","e","r","t","y","u","i","o","p"];
-  numKeys.forEach(k=>{
-    if(num<=20){
-      defaults[k]={role:"number",value:num};
-      num++;
-    }
-  });
-  defaults["b"]={role:"bull"};
-  mapping = defaults;
-  localStorage.setItem("dartMapping_multimode",JSON.stringify(mapping));
-}
+    </div>
 
-function onModeChange(){
-  currentMode = document.getElementById("mode").value;
-  const x01Opt = document.getElementById("x01Options");
-  const nonX01 = document.getElementById("nonX01Info");
-  if(currentMode==="x01"){
-    x01Opt.style.display="block";
-    nonX01.style.display="none";
-  }else{
-    x01Opt.style.display="none";
-    nonX01.style.display="block";
-  }
-}
+  </section>
 
-function modeLabel(){
-  if(currentMode==="x01") return "X01";
-  if(currentMode==="half") return "Half‑It";
-  if(currentMode==="around") return "Around the Clock";
-  if(currentMode==="cricket") return "Cricket";
-  return "";
-}
+  <!-- FOOTER -->
 
-function startGame(){
-  currentMode = document.getElementById("mode").value;
-  startScore = parseInt(document.getElementById("game")?.value || "501");
-  legsPerSet = parseInt(document.getElementById("legsPerSet")?.value || "3");
-  setsToWin = parseInt(document.getElementById("setsToWin")?.value || "3");
+  <footer>
 
-  players=[]; scores=[]; currentPlayer=0; darts=0;
-  legs=[]; setsArr=[]; visitScore=[]; stats=[];
-  legHistory=[]; setHistory=[];
-  halfRoundIndex=0; halfRoundHits=[];
-  aroundTargetIndex=[];
-  cricketMarks=[]; cricketScore=[];
+    © 2026 SkoBiksen – Mobil Skohandel · CVR: 12345678
 
-  for(let i=1;i<=5;i++){
-    let name=document.getElementById("p"+i).value.trim();
-    if(name){
-      players.push(name);
-    }
-  }
-  if(players.length===0){
-    alert("Tilføj mindst én spiller");
-    return;
-  }
-
-  if(currentMode==="x01"){
-    players.forEach(()=>{
-      scores.push(startScore);
-      legs.push(0);
-      setsArr.push(0);
-      visitScore.push(0);
-      stats.push({
-        points:0,
-        darts:0,
-        maxVisit:0,
-        hits180:0,
-        legsWon:0
-      });
-    });
-  }else if(currentMode==="half"){
-    players.forEach(()=>{
-      scores.push(0);
-      visitScore.push(0);
-      stats.push({
-        points:0,
-        darts:0,
-        maxVisit:0,
-        hits180:0,
-        legsWon:0
-      });
-      halfRoundHits.push(false);
-    });
-  }else if(currentMode==="around"){
-    players.forEach(()=>{
-      scores.push(0);
-      visitScore.push(0);
-      stats.push({
-        points:0,
-        darts:0,
-        maxVisit:0,
-        hits180:0,
-        legsWon:0
-      });
-      aroundTargetIndex.push(1); // start på 1
-    });
-  }else if(currentMode==="cricket"){
-    players.forEach(()=>{
-      scores.push(0);
-      visitScore.push(0);
-      stats.push({
-        points:0,
-        darts:0,
-        maxVisit:0,
-        hits180:0,
-        legsWon:0
-      });
-      cricketScore.push(0);
-      let marks = [];
-      for(let i=0;i<cricketTargets.length;i++) marks.push(0);
-      cricketMarks.push(marks);
-    });
-  }
-
-  document.getElementById("setup").style.display="none";
-  document.getElementById("settings").style.display="none";
-  document.getElementById("gameScreen").style.display="block";
-
-  document.getElementById("modeBadge").innerText = "Mode: " + modeLabel();
-  updateModeInfo();
-  updateUI();
-  updateSetsLegsUI();
-  updateLegBoard();
-  updateStatsUI();
-}
-
-function updateModeInfo(){
-  const el = document.getElementById("modeInfo");
-  if(currentMode==="x01"){
-    el.innerHTML = "Klassisk X01 med sets og legs. Først til det aftalte antal sets vinder kampen.";
-  }else if(currentMode==="half"){
-    el.innerHTML = "Half‑It: runder med mål 20,19,18,17,16,15,Bull,Double,Triple. Ingen træffer i en runde = score halveres.";
-  }else if(currentMode==="around"){
-    el.innerHTML = "Around the Clock: ram 1 → 20 → Bull i rækkefølge. Alle træffere på tallet gælder (single/double/triple). Første til Bull vinder.";
-  }else if(currentMode==="cricket"){
-    el.innerHTML = "Cricket: felter 15–20 og Bull. 3 træffere lukker et felt. Luk og scor på felter før modstanderen.";
-  }
-}
-
-function updateUI(){
-  let html="";
-  players.forEach((p,i)=>{
-    let s = stats[i];
-    let avg = s.darts>0 ? ((s.points / s.darts)*3).toFixed(1) : "0.0";
-    let current = (i===currentPlayer);
-    let mainScore = scores[i];
-
-    if(currentMode==="around"){
-      mainScore = aroundTargetIndex[i] <=20 ? aroundTargetIndex[i] : "Bull";
-    }else if(currentMode==="half"){
-      mainScore = scores[i];
-    }else if(currentMode==="cricket"){
-      mainScore = cricketScore[i];
-    }
-
-    html+=`
-      <div class="player ${current?"active":""}">
-        <div class="playerName">${p}</div>
-        <div class="score">${mainScore}</div>
-        <div class="meta">
-          ${currentMode==="x01" ? `Sets: ${setsArr[i]} • Legs: ${legs[i]}<br>` : ""}
-          3-darts snit: ${avg}
-        </div>
-        <div class="badgeRow">
-          <span class="badge${current?" accent":""}">${current?"På tur":"Venter"}</span>
-          <span class="badge">180: ${s.hits180}</span>
-          <span class="badge">Bedste visit: ${s.maxVisit}</span>
-        </div>
-      </div>`;
-  });
-  document.getElementById("board").innerHTML=html;
-
-  let turnText = "";
-  if(currentMode==="around"){
-    let target = aroundTargetIndex[currentPlayer] <=20 ? aroundTargetIndex[currentPlayer] : "Bull";
-    turnText = `<span class="turnHighlight">${players[currentPlayer]}</span> – Næste mål: ${target}`;
-  }else if(currentMode==="half"){
-    let t = halfTargets[halfRoundIndex] ?? "Færdig";
-    turnText = `<span class="turnHighlight">${players[currentPlayer]}</span> – Runde ${halfRoundIndex+1} mål: ${t}`;
-  }else{
-    turnText = `<span class="turnHighlight">${players[currentPlayer]}</span> – Dart ${darts+1}/3`;
-  }
-  document.getElementById("turn").innerHTML = turnText;
-}
-
-function updateSetsLegsUI(){
-  let html="";
-  if(currentMode==="x01"){
-    html = "<table><tr><th>Spiller</th><th>Sets</th><th>Legs i nuværende set</th></tr>";
-    players.forEach((p,i)=>{
-      html += `<tr><td>${p}</td><td>${setsArr[i]}</td><td>${legs[i]}</td></tr>`;
-    });
-    html += "</table>";
-  }else if(currentMode==="half"){
-    html = "<strong>Half‑It runde:</strong> " + (halfRoundIndex+1) + " / " + halfTargets.length;
-  }else if(currentMode==="around"){
-    html = "<strong>Around the Clock status:</strong><br>";
-    players.forEach((p,i)=>{
-      let t = aroundTargetIndex[i] <=20 ? aroundTargetIndex[i] : "Bull / færdig";
-      html += `${p}: ${t}<br>`;
-    });
-  }else if(currentMode==="cricket"){
-    html = "<table><tr><th>Spiller</th>";
-    cricketTargets.forEach(t=>{html+=`<th>${t}</th>`;});
-    html+="<th>Score</th></tr>";
-    players.forEach((p,i)=>{
-      html+=`<tr><td>${p}</td>`;
-      cricketTargets.forEach((t,idx)=>{
-        html+=`<td>${cricketMarks[i][idx]}</td>`;
-      });
-      html+=`<td>${cricketScore[i]}</td></tr>`;
-    });
-    html+="</table>";
-  }
-  document.getElementById("setsLegsBox").innerHTML = html;
-}
-
-function updateLegBoard(){
-  let html="";
-  if(currentMode==="x01"){
-    if(legHistory.length===0){
-      html = "Ingen legs spillet endnu.";
-    }else{
-      html = "<table><tr><th>Leg</th><th>Vinder</th><th>Set</th></tr>";
-      legHistory.forEach((entry, idx)=>{
-        html += `<tr><td>${idx+1}</td><td>${entry.winner}</td><td>${entry.set}</td></tr>`;
-      });
-      html += "</table>";
-    }
-  }else if(currentMode==="half"){
-    html = "Half‑It: slutstilling vises i statistik, når alle runder er spillet.";
-  }else if(currentMode==="around"){
-    html = "Around the Clock: første spiller til Bull vinder.";
-  }else if(currentMode==="cricket"){
-    html = "Cricket: ingen legs, kun felter og score.";
-  }
-  document.getElementById("legBoard").innerHTML = html;
-}
-
-function updateStatsUI(){
-  let html = "<table><tr><th>Spiller</th><th>3-darts snit</th><th>180’ere</th><th>Bedste visit</th><th>Vundne legs</th></tr>";
-  players.forEach((p,i)=>{
-    let s = stats[i];
-    let avg = s.darts>0 ? ((s.points / s.darts)*3).toFixed(1) : "0.0";
-    html += `<tr>
-      <td>${p}</td>
-      <td>${avg}</td>
-      <td>${s.hits180}</td>
-      <td>${s.maxVisit}</td>
-      <td>${s.legsWon}</td>
-    </tr>`;
-  });
-  html += "</table>";
-  document.getElementById("statsBox").innerHTML = html;
-}
-
-function nextPlayer(){
-  visitScore[currentPlayer]=0;
-  darts=0;
-  currentPlayer = (currentPlayer+1) % players.length;
-  if(currentMode==="half"){
-    halfRoundHits[currentPlayer]=false;
-  }
-  updateUI();
-}
-
-function handleScore(points, numberHit, isBull, multiplier){
-  if(currentMode==="x01"){
-    scoreX01(points);
-  }else if(currentMode==="half"){
-    scoreHalf(points, numberHit, isBull, multiplier);
-  }else if(currentMode==="around"){
-    scoreAround(numberHit, isBull);
-  }else if(currentMode==="cricket"){
-    scoreCricket(numberHit, isBull, multiplier);
-  }
-}
-
-function scoreX01(points){
-  let newScore = scores[currentPlayer] - points;
-
-  if(newScore < 0){
-    alert("Bust!");
-    visitScore[currentPlayer]=0;
-    nextPlayer();
-    return;
-  }
-
-  scores[currentPlayer] = newScore;
-  stats[currentPlayer].points += points;
-  stats[currentPlayer].darts += 1;
-  visitScore[currentPlayer] += points;
-
-  if(visitScore[currentPlayer] > stats[currentPlayer].maxVisit){
-    stats[currentPlayer].maxVisit = visitScore[currentPlayer];
-  }
-  if(visitScore[currentPlayer] === 180){
-    stats[currentPlayer].hits180 += 1;
-  }
-
-  darts++;
-
-  if(newScore === 0){
-    stats[currentPlayer].legsWon += 1;
-    legs[currentPlayer] += 1;
-
-    let currentSetNumber = setsArr.reduce((a,b)=>a+b,0) + 1;
-    legHistory.push({winner: players[currentPlayer], set: currentSetNumber});
-    updateLegBoard();
-
-    if(legs[currentPlayer] >= legsPerSet){
-      setsArr[currentPlayer] += 1;
-      setHistory.push(players[currentPlayer]);
-      legs = legs.map(()=>0);
-
-      if(setsArr[currentPlayer] >= setsToWin){
-        updateUI();
-        updateSetsLegsUI();
-        updateStatsUI();
-        alert(players[currentPlayer] + " vinder kampen!");
-        resetMatchX01();
-        return;
-      }
-    }
-
-    alert(players[currentPlayer] + " vinder leg!");
-    resetLegX01();
-    return;
-  }
-
-  if(darts >= 3){
-    visitScore[currentPlayer]=0;
-    nextPlayer();
-    return;
-  }
-
-  updateUI();
-  updateSetsLegsUI();
-  updateStatsUI();
-}
-
-function resetLegX01(){
-  scores = scores.map(()=>startScore);
-  visitScore = visitScore.map(()=>0);
-  darts=0;
-  updateUI();
-  updateSetsLegsUI();
-  updateStatsUI();
-}
-
-function resetMatchX01(){
-  scores = scores.map(()=>startScore);
-  legs = legs.map(()=>0);
-  setsArr = setsArr.map(()=>0);
-  visitScore = visitScore.map(()=>0);
-  stats = stats.map(()=>({
-    points:0,
-    darts:0,
-    maxVisit:0,
-    hits180:0,
-    legsWon:0
-  }));
-  legHistory=[];
-  setHistory=[];
-  darts=0;
-  currentPlayer=0;
-  updateUI();
-  updateSetsLegsUI();
-  updateLegBoard();
-  updateStatsUI();
-}
-
-// Half‑It
-function scoreHalf(points, numberHit, isBull, multiplier){
-  let target = halfTargets[halfRoundIndex];
-  if(target===undefined){
-    alert("Half‑It færdig – se resultat i statistik.");
-    return;
-  }
-
-  let hit = false;
-  if(typeof target==="number"){
-    if(numberHit===target) hit=true;
-  }else if(target==="bull"){
-    if(isBull) hit=true;
-  }else if(target==="double"){
-    if(multiplier===2) hit=true;
-  }else if(target==="triple"){
-    if(multiplier===3) hit=true;
-  }
-
-  if(hit){
-    scores[currentPlayer] += points;
-    stats[currentPlayer].points += points;
-    stats[currentPlayer].darts += 1;
-    visitScore[currentPlayer] += points;
-    halfRoundHits[currentPlayer]=true;
-
-    if(visitScore[currentPlayer] > stats[currentPlayer].maxVisit){
-      stats[currentPlayer].maxVisit = visitScore[currentPlayer];
-    }
-    if(visitScore[currentPlayer] === 180){
-      stats[currentPlayer].hits180 += 1;
-    }
-  }else{
-    stats[currentPlayer].darts += 1;
-  }
-
-  darts++;
-  if(darts>=3){
-    if(!halfRoundHits[currentPlayer] && scores[currentPlayer]>0){
-      scores[currentPlayer] = Math.floor(scores[currentPlayer]/2);
-    }
-    visitScore[currentPlayer]=0;
-    halfRoundHits[currentPlayer]=false;
-    darts=0;
-    currentPlayer = (currentPlayer+1) % players.length;
-
-    if(currentPlayer===0){
-      halfRoundIndex++;
-      if(halfRoundIndex>=halfTargets.length){
-        alert("Half‑It færdig!");
-      }
-    }
-  }
-
-  updateUI();
-  updateSetsLegsUI();
-  updateStatsUI();
-}
-
-// Around the Clock
-function scoreAround(numberHit, isBull){
-  let target = aroundTargetIndex[currentPlayer];
-  if(target>21){
-    nextPlayer();
-    return;
-  }
-
-  if(target<=20){
-    if(numberHit===target){
-      aroundTargetIndex[currentPlayer]++;
-    }
-  }else if(target===21){
-    if(isBull){
-      aroundTargetIndex[currentPlayer]++;
-      alert(players[currentPlayer] + " vinder Around the Clock!");
-    }
-  }
-
-  stats[currentPlayer].darts += 1;
-
-  darts++;
-  if(darts>=3){
-    visitScore[currentPlayer]=0;
-    nextPlayer();
-  }else{
-    updateUI();
-  }
-  updateSetsLegsUI();
-  updateStatsUI();
-}
-
-// Cricket
-function scoreCricket(numberHit, isBull, multiplier){
-  let hits = multiplier;
-  if(isBull){
-    numberHit = "bull";
-    if(multiplier===2) hits=2;
-  }
-
-  let idx = cricketTargets.findIndex(t=>t===numberHit);
-  if(idx===-1) return;
-
-  let marks = cricketMarks[currentPlayer][idx];
-  let remaining = Math.max(0,3-marks);
-  let usedForClose = Math.min(remaining,hits);
-  let extra = hits - usedForClose;
-
-  cricketMarks[currentPlayer][idx] += usedForClose;
-  if(cricketMarks[currentPlayer][idx]>3) cricketMarks[currentPlayer][idx]=3;
-
-  let allClosedOthers = true;
-  for(let p=0;p<players.length;p++){
-    if(p===currentPlayer) continue;
-    if(cricketMarks[p][idx]<3){
-      allClosedOthers=false;
-      break;
-    }
-  }
-
-  if(extra>0 && !allClosedOthers){
-    let value = (numberHit==="bull") ? 25 : numberHit;
-    cricketScore[currentPlayer] += extra*value;
-  }
-
-  stats[currentPlayer].darts += 1;
-
-  darts++;
-  if(darts>=3){
-    visitScore[currentPlayer]=0;
-    nextPlayer();
-  }else{
-    updateUI();
-  }
-
-  updateSetsLegsUI();
-  updateStatsUI();
-}
-
-document.addEventListener("keydown", e=>{
-  let key = e.key.toLowerCase();
-
-  if(key === "d"){ doubleMode = true; return; }
-  if(key === "t"){ tripleMode = true; return; }
-
-  if(key === "n"){ nextPlayer(); return; }
-
-  if(RESERVED.includes(key)) return;
-
-  let cfg = mapping[key];
-  if(!cfg || cfg.role==="off") return;
-
-  let multiplier = 1;
-  if(tripleMode) multiplier=3;
-  else if(doubleMode) multiplier=2;
-
-  if(cfg.role === "bull"){
-    let points = multiplier===2 ? 50 : 25;
-    handleScore(points, null, true, multiplier);
-    return;
-  }
-
-  if(cfg.role === "number"){
-    let base = cfg.value || 1;
-    let points = base*multiplier;
-    handleScore(points, base, false, multiplier);
-    return;
-  }
-});
-
-document.addEventListener("keyup", e=>{
-  let key = e.key.toLowerCase();
-  if(key === "d") doubleMode=false;
-  if(key === "t") tripleMode=false;
-});
-
-function openSettings(){
-  document.getElementById("setup").style.display="none";
-  document.getElementById("gameScreen").style.display="none";
-  document.getElementById("settings").style.display="block";
-  buildSettings();
-}
-
-function goHome(){
-  document.getElementById("settings").style.display="none";
-  document.getElementById("gameScreen").style.display="none";
-  document.getElementById("setup").style.display="block";
-}
-
-function buildSettings(){
-  let div=document.getElementById("map");
-  div.innerHTML="";
-
-  ALL_KEYS.forEach(k=>{
-    if(RESERVED.includes(k)) return;
-
-    let cfg = mapping[k] || {role:"off"};
-    let role = cfg.role || "off";
-    let val = cfg.value || "";
-
-    div.innerHTML+=`
-      <div class="mapItem">
-        <strong>Key: ${k.toUpperCase()}</strong><br>
-        Rolle:
-        <select id="role_${k}" onchange="toggleValueBox('${k}')">
-          <option value="off"${role==="off"?" selected":""}>Off</option>
-          <option value="number"${role==="number"?" selected":""}>Number (1–20)</option>
-          <option value="bull"${role==="bull"?" selected":""}>Bull (25/50)</option>
-        </select><br>
-        <div id="valueBox_${k}" style="margin-top:5px;${role==="number"?"":"display:none"}">
-          Værdi:
-          <input type="number" min="1" max="20" id="value_${k}" value="${val}">
-        </div>
-      </div>`;
-  });
-}
-
-function toggleValueBox(k){
-  let role = document.getElementById("role_"+k).value;
-  document.getElementById("valueBox_"+k).style.display =
-    role==="number" ? "block" : "none";
-}
-
-function saveMapping(){
-  let newMap = {};
-  ALL_KEYS.forEach(k=>{
-    if(RESERVED.includes(k)) return;
-
-    let roleEl = document.getElementById("role_"+k);
-    if(!roleEl) return;
-
-    let role = roleEl.value;
-    if(role === "off") return;
-
-    if(role === "bull"){
-      newMap[k]={role:"bull"};
-    } else if(role === "number"){
-      let v = parseInt(document.getElementById("value_"+k).value);
-      if(!v || v<1 || v>20) return;
-      newMap[k]={role:"number",value:v};
-    }
-  });
-
-  mapping = newMap;
-  localStorage.setItem("dartMapping_multimode",JSON.stringify(mapping));
-  alert("Mapping saved");
-}
-</script>
+  </footer>
 
 </body>
 </html>
